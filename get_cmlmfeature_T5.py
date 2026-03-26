@@ -172,13 +172,14 @@ def main(data,model,tokenizer,lm_head,device):
     return data_process
 
 if __name__=='__main__':
-    datasets = ['xsum']
-    # datasets = ['xsum','ccsum','wikihow','reddit','samsum','pubmed-article-summarization-dataset','govreport-summarization']
-    filenames=['test_1k']
+    datasets = ['ccsum']
+    # datasets = ['xsum','cnn_dailymail','ccsum','wikihow','reddit','samsum','pubmed-article-summarization-dataset','govreport-summarization']
+    filenames=['test_merge_perturbed','test_merge_informal_rewrite']#test_merge是test1和test2的合并
     
     model_name = 't5-large'
     model_path = f"/root/autodl-fs/zyq/models/{model_name}"
-    device = "cuda" if torch.cuda.is_available() else "cpu"
+    # device = "cuda" if torch.cuda.is_available() else "cpu"
+    device = torch.device("cuda:0" if torch.cuda.is_available() else "cpu")
     tokenizer = T5Tokenizer.from_pretrained(model_path )
     model = T5ForConditionalGeneration.from_pretrained(model_path).to(device)
 

@@ -216,21 +216,26 @@ def hypernym_syn_features_pegasus(data,save_path):
                
 if __name__ == "__main__":
 
-    datasets = ['xsum','cnn_dailymail','ccsum','wikihow','reddit','samsum','pubmed-article-summarization-dataset','govreport-summarization']#
-    modelnames = ['bart-large','pegasus-large','t5-large','Llama-3.2-3B-Instruct','Phi-4-mini-instruct','Qwen3-4B']#,'Phi-4-mini-instruct', ,
+    datasets = ['xsum','cnn_dailymail']#,,'ccsum','wikihow','reddit','samsum','pubmed-article-summarization-dataset','govreport-summarization'
+    modelnames = ['t5-large','Llama-3.2-3B-Instruct']#, 'bart-large','pegasus-large',,'Phi-4-mini-instruct','Qwen3-4B','Phi-4-mini-instruct', ,
+    fnames = ['merge_informal_rewrite']#'merge_perturbed',
     for dataset in datasets:
         for model_name in modelnames:
             input_path = f'/root/autodl-fs/zyq/datasets/{dataset}/{model_name}'
-            save_path = f'/root/autodl-fs/zyq/datasets/{dataset}/{model_name}/hyp_and_syn_conceptnet_then_wordnet.jsonl'
-            data=[]
-            nn=0
             
-            with open(input_path+'/test_1k_noun.jsonl', encoding='utf-8') as file:
-                for line in file:
-                    # if nn>10:break
-                    nn+=1
-                    json_obj = json.loads(line)
-                    data.append(json_obj)
+            for filename in fnames:
+                data=[]
+                nn=0
+                print(f'***************{dataset}, {model_name}, {filename}***************')
+                save_path = f'/root/autodl-fs/zyq/datasets/{dataset}/{model_name}/hyp_and_syn_conceptnet_only_{filename}.jsonl'
+                with open(input_path+f'/test_{filename}_noun.jsonl', encoding='utf-8') as file:
+                    for line in file:
+                        # if nn>10:break
+                        nn+=1
+                        json_obj = json.loads(line)
+                        data.append(json_obj)
 
-            hypernym_syn_features_pegasus(data,save_path)
+                hypernym_syn_features_pegasus(data,save_path)
+
+
             
