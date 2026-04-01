@@ -235,12 +235,12 @@ def main(data,model,tokenizer,lm_head,device,gen_kwargs):
 if __name__=='__main__':
 
     datasets = ['ccsum']#'xsum','cnn_dailymail','ccsum','wikihow','reddit','samsum','pubmed-article-summarization-dataset','govreport-summarization'
-    filenames=['test_merge_perturbed','test_merge_informal_rewrite']
+    filenames=['test_merge_informal_rewrite']#'test_merge_perturbed',
 
     model_name = 'Llama-3.2-3B-Instruct'
     model_path = f"/root/autodl-fs/zyq/models/LLM-Research/{model_name}"
     # device = "cuda" if torch.cuda.is_available() else "cpu"
-    device = torch.device("cuda:1" if torch.cuda.is_available() else "cpu")
+    device = torch.device("cuda:0" if torch.cuda.is_available() else "cpu")
     tokenizer = AutoTokenizer.from_pretrained(model_path,trust_remote_code=True)
     # 如果没有 pad_token，用 eos 顶上
     if tokenizer.pad_token_id is None:

@@ -6,7 +6,7 @@ from functools import lru_cache
 from conceptnet_lite import connect, Label, edges_between
 
 # 第一次运行会自动准备 ConceptNet 数据库（大约几百 MB）
-connect("conceptnet.db")
+connect("/root/autodl-tmp/conceptnet.db")
 
 @lru_cache(maxsize=200_000)
 def fast_synsets(word, pos='n'):
@@ -16,7 +16,7 @@ def fast_synsets(word, pos='n'):
 
 # ① 连接放在懒加载函数里，避免 import 即连接（利于多进程/多线程复用）
 _CN_CONNECTED = False
-def ensure_conceptnet(db_path="conceptnet.db"):
+def ensure_conceptnet(db_path="/root/autodl-tmp/conceptnet.db"):
     global _CN_CONNECTED
     if not _CN_CONNECTED:
         connect(db_path)
@@ -48,7 +48,7 @@ def _pair_relset(w1: str, w2: str):
     has_Syn = any(e.relation.name in ('synonym') for e in es)
     return (has_IsA, has_Syn)
 
-def judge_conceptnet_local(word1, word2, db_path="conceptnet.db"):
+def judge_conceptnet_local(word1, word2, db_path="/root/autodl-tmp/conceptnet.db"):
     ensure_conceptnet(db_path)
     w1 = word1.strip().lower()
     w2 = word2.strip().lower()
@@ -216,8 +216,8 @@ def hypernym_syn_features_pegasus(data,save_path):
                
 if __name__ == "__main__":
 
-    datasets = ['xsum','cnn_dailymail']#,,'ccsum','wikihow','reddit','samsum','pubmed-article-summarization-dataset','govreport-summarization'
-    modelnames = ['t5-large','Llama-3.2-3B-Instruct']#, 'bart-large','pegasus-large',,'Phi-4-mini-instruct','Qwen3-4B','Phi-4-mini-instruct', ,
+    datasets = ['ccsum']#,'xsum','cnn_dailymail','ccsum','wikihow','reddit','samsum','pubmed-article-summarization-dataset','govreport-summarization'
+    modelnames = ['Llama-3.2-3B-Instruct']#, 'bart-large','pegasus-large',,'Phi-4-mini-instruct','Qwen3-4B','Phi-4-mini-instruct', ,
     fnames = ['merge_informal_rewrite']#'merge_perturbed',
     for dataset in datasets:
         for model_name in modelnames:
